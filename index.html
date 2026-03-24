@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="static.js"></script>
+
+</head>
+<body>
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>CivicConnect</h2>
+
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('login')">Login</a>
+        <a onclick="showPage('register')">Register</a>
+        <a onclick="showPage('dashboard')">Dashboard</a>
+        <a onclick="showPage('admin')">Admin</a>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="header">
+
+            <h1>CivicConnect</h1>
+
+            <button onclick="toggleDark()">Dark Mode</button>
+
+        </div>
+
+
+        <!-- HOME -->
+
+        <div id="home" class="page">
+
+            <div class="card hero">
+
+                <h1>Welcome to CivicConnect</h1>
+
+                <p>
+
+                    Report community problems like sanitation issues,
+                    broken infrastructure and track resolution.
+
+                </p>
+
+                <button onclick="showPage('register')">
+
+                    Get Started
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- REGISTER -->
+
+        <div id="register" class="page" style="display:none">
+
+            <div class="card">
+
+                <h2>Create Account</h2>
+
+                <form action="/register" method="POST">
+
+                    <input name="name" placeholder="Full Name">
+
+                    <input name="email" placeholder="Email">
+
+                    <input type="password" name="password" placeholder="Password">
+
+                    <button>Register</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN -->
+
+        <div id="login" class="page" style="display:none">
+
+            <div class="card">
+
+                <h2>User Login</h2>
+
+                <form action="/login" method="POST">
+
+                    <input name="email" placeholder="Email">
+
+                    <input type="password" name="password" placeholder="Password">
+
+                    <button>Login</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <div id="dashboard" class="page" style="display:none">
+
+            <div class="stats">
+
+                <div class="stat-card blue">
+
+                    Total Complaints
+
+                    <h2>{{complaints|length}}</h2>
+
+                </div>
+
+                <div class="stat-card orange">
+
+                    Pending
+
+                    <h2>3</h2>
+
+                </div>
+
+                <div class="stat-card green">
+
+                    Resolved
+
+                    <h2>5</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANALYTICS -->
+
+            <div class="card">
+
+                <h3>Complaint Analytics</h3>
+
+                <canvas id="chart"></canvas>
+
+            </div>
+
+
+            <!-- COMPLAINT FORM -->
+
+            <div class="card">
+
+                <h2>Submit Complaint</h2>
+
+                <form action="/complaint" method="POST" enctype="multipart/form-data" onsubmit="notify()">
+
+                    <input name="title" placeholder="Complaint Title">
+
+                    <textarea name="description" placeholder="Describe issue"></textarea>
+
+                    <select name="category">
+
+                        <option>Infrastructure</option>
+                        <option>Sanitation</option>
+                        <option>Security</option>
+
+                    </select>
+
+                    <input type="file" name="image">
+
+                    <button>Submit Complaint</button>
+
+                </form>
+
+            </div>
+
+
+            <!-- COMPLAINT TABLE -->
+
+            <div class="card">
+
+                <h2>Complaint History</h2>
+
+                <table>
+
+                    <tr>
+
+                        <th>Ticket</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                    {% for c in complaints %}
+
+                    <tr>
+
+                        <td>{{c[1]}}</td>
+                        <td>{{c[2]}}</td>
+                        <td>{{c[4]}}</td>
+
+                        <td>
+
+                            <span class="status pending">{{c[5]}}</span>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADMIN PANEL -->
+
+        <div id="admin" class="page" style="display:none">
+
+            <div class="card">
+
+                <h2>Admin Dashboard</h2>
+
+                <table>
+
+                    <tr>
+
+                        <th>Ticket</th>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                    {% for c in complaints %}
+
+                    <tr>
+
+                        <td>{{c[1]}}</td>
+                        <td>{{c[2]}}</td>
+
+                        <td>
+
+                            <span class="status pending">{{c[5]}}</span>
+
+                        </td>
+
+                        <td>
+
+                            <a href="/update/{{c[0]}}">Resolve</a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
